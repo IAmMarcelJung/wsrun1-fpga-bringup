@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Marcel Jung
+# SPDX-License-Identifier: Apache-2.0
 """loop_check.py <top.fasm> <top_out.json> <bel.v3.txt> <pips.txt> <bitStreamSpec.bin>: exit 1 if the configured fabric
 has a combinational loop through a block the design does not use. A mux without a routed input passes its default input
 (the one with all config bits 0). Loops through used blocks only are the design's own and are just counted."""

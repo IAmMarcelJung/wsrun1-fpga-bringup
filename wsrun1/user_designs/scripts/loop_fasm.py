@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Marcel Jung
+# SPDX-License-Identifier: Apache-2.0
 """loop_fasm.py <top.fasm> <top_out.json> <bel.v3.txt>: register the outputs of every RegFile and multiplier the design
 leaves free, in place in the routed fasm. Free blocks keep an all-zero config otherwise: combinational from the routing
 wires to their outputs, which closes loops through the default mux inputs. On the chip these loops made used
