@@ -1,6 +1,7 @@
 # Paths
 FABULOUS_ROOT 		?= $(abspath  ../../../fabulous)
 PCF_CONSTRAINTS 		?= $(abspath $(FABULOUS_ROOT)/constraints.pcf)
+BEL_FILE 		?= $(abspath $(FABULOUS_ROOT)/.FABulous/bel.v3.txt)
 TOP 			?= top_wrapper
 
 # Available flip-flops and init value
@@ -24,6 +25,8 @@ EXTRA_MAPS_PATH		 = -extra-map ../../techmap/ff_map.v \
 
 EXTRA_MLIBMAPS_PATH	 = -extra-mlibmap ../../memlib/ram_regfile.txt
 
+HIZ_FASM 		?= ../../scripts/hiz_fasm.py
+HIZ_CHECK 		?= ../../scripts/hiz_check.py
 BIT_GEN 			?= ../../scripts/bit_gen.py
 BIT_TO_HEX 		?= ../../scripts/bit_to_hex.py
 
@@ -62,6 +65,10 @@ pnr:
 	--verbose \
 	--log $(TOP)_log.txt \
 	--timing-allow-fail
+# Turn off the output driver of unused pads: their default T mux follows
+# a routing wire with user logic, so they would drive the board
+	python3 $(HIZ_FASM) $(TOP).fasm $(TOP)_out.json $(BEL_FILE)
+	python3 $(HIZ_CHECK) $(TOP).fasm $(TOP)_out.json $(BEL_FILE)
 .PHONY: pnr
 
 bit:
