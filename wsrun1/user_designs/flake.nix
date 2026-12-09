@@ -86,6 +86,7 @@
             buildInputs = [
               pkgs.nextpnr
               pkgs.yosys
+              pkgs.iverilog
               python-env
             ];
           };
