@@ -2,6 +2,8 @@ import os
 import time
 import machine
 
+CHUNK_BYTES = 1024 # bitstream read buffer
+
 def upload_bitstream(bitstream, freq=10_000_000):
 
     print(f"machine freq: {machine.freq()}")
@@ -54,18 +56,18 @@ def upload_bitstream(bitstream, freq=10_000_000):
     time.sleep_ms(10)
     reset_n(1)
 
+    # CS stays asserted for the whole bitstream: the config flash shares these wires and
+    # takes the first byte after each CS edge as a command (some make it drive MOSI or erase)
     def write_bitstream_spi(filename, spi_master, cs, active_low=True):
         with open(filename, 'br') as f:
-            data = f.read(4)
-            while data:
-                try:
-                    cs(not active_low)
+            try:
+                cs(not active_low)
+                data = f.read(CHUNK_BYTES)
+                while data:
                     spi_master.write(data)
-                finally:
-                    cs(active_low)
-                
-                # Next word
-                data = f.read(4)
+                    data = f.read(CHUNK_BYTES)
+            finally:
+                cs(active_low)
 
     print(f"Writing the bitstream {bitstream} !")
     write_bitstream_spi(bitstream, fpga_spi, fpga_cs_n)
