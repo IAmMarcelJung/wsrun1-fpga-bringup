@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Marcel Jung
+# SPDX-License-Identifier: Apache-2.0
 """hiz_fasm.py <top.fasm> <top_out.json> <bel.v3.txt>: tie every fabric pad the design leaves free high-Z, in place
 in the routed fasm: add <tile>.VCC0.<bel>_T (T mux = constant 1, pad output off) for each IO BEL without a placed IO
 cell. Placement and routing stay untouched; only the T mux config of the free IO tiles changes. An unused FABulous IO

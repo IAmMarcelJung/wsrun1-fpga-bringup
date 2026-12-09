@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Marcel Jung
+# SPDX-License-Identifier: Apache-2.0
 """hiz_check.py <top.fasm> <top_out.json> <bel.v3.txt>: every fabric pad is either a placed design IO or has its T mux
 set to VCC0 (and only to VCC0) in the fasm, i.e. its output is off. Exit 1 otherwise."""
 import json
