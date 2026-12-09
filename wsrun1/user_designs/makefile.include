@@ -1,6 +1,7 @@
 # Paths
 FABULOUS_ROOT 		?= $(abspath  ../../../fabulous)
 PCF_CONSTRAINTS 		?= $(abspath $(FABULOUS_ROOT)/constraints.pcf)
+BEL_FILE 		?= $(abspath $(FABULOUS_ROOT)/.FABulous/bel.v3.txt)
 TOP 			?= top_wrapper
 
 # Available flip-flops and init value
@@ -26,6 +27,9 @@ EXTRA_MLIBMAPS_PATH	 = -extra-mlibmap ../../memlib/ram_regfile.txt
 
 BIT_GEN 			?= ../../scripts/bit_gen.py
 BIT_TO_HEX 		?= ../../scripts/bit_to_hex.py
+LOOP_FASM 		?= ../../scripts/loop_fasm.py
+LOOP_CHECK 		?= ../../scripts/loop_check.py
+PIPS_FILE 		?= $(abspath $(FABULOUS_ROOT)/.FABulous/pips.txt)
 
 all: synth pnr bit hex
 
@@ -65,6 +69,10 @@ pnr:
 .PHONY: pnr
 
 bit:
+# Register the outputs of unused RegFiles / multipliers: their default
+# config closes combinational loops that disturb the user logic
+	python3 $(LOOP_FASM) $(TOP).fasm $(TOP)_out.json $(BEL_FILE)
+	python3 $(LOOP_CHECK) $(TOP).fasm $(TOP)_out.json $(BEL_FILE) $(PIPS_FILE) $(FABULOUS_ROOT)/bitStreamSpec.bin
 	python3 $(BIT_GEN) \
 	-genBitstream \
 	$(TOP).fasm \
