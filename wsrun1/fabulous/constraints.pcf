@@ -111,3 +111,21 @@ set_io tft2_dc   X0Y3/A # gpio[39]
 set_io tft2_rst  X0Y3/C # gpio[37]
 set_io tft2_cs   X0Y4/A # gpio[35]
 
+
+# ILI9341 SPI display (KMRTM28028-SPI) on the bank 3 header J13
+# Same pads as tft2_* above
+
+set_io lcd_sdo   X0Y2/C # gpio[41] J13.1
+set_io lcd_dc    X0Y3/A # gpio[39] J13.2
+set_io lcd_rst_n X0Y3/C # gpio[37] J13.3
+set_io lcd_cs_n  X0Y4/A # gpio[35] J13.4
+set_io lcd_sck   X0Y2/D # gpio[40] J13.7
+
+# Pads wired to the board RP2040 (GPIO8-13)
+
+set_io rp_gp8  X0Y1/A # gpio[47]
+set_io rp_gp9  X0Y1/B # gpio[46]
+set_io rp_gp10 X0Y1/C # gpio[45]
+set_io rp_gp11 X0Y1/D # gpio[44]
+set_io rp_gp12 X0Y2/A # gpio[43]
+set_io rp_gp13 X0Y2/B # gpio[42]

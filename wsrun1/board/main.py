@@ -16,3 +16,6 @@ time.sleep(2)
 
 # LCD display example
 #upload_bitstream(bitstreams/st7735_bounce.bit, 5_000_000)
+
+# ILI9341 display on J13 (see user_designs/designs/ili9341_*/README.md)
+#import ili9341_rtl; ili9341_rtl.run()

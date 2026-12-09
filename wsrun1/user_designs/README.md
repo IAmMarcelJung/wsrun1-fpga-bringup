@@ -7,6 +7,7 @@
 | `rgb_on`   | Turn on rgb |
 | `rgb_pwm`   | Display a rgb light pattern using pwm |
 | `seven_seg`   | Display text on a seven segment display |
+| `ili9341_rtl`   | Fabric drives a 320x240 ILI9341 SPI display (test picture + CRC reports to the RP2040) |
 
 To build individual user designs, go into one of the directories and run the commands:
 

@@ -74,3 +74,15 @@ def upload_bitstream(bitstream, freq=10_000_000):
     
     pwm0 = machine.PWM(clock, freq=freq, duty_u16=32768) # 50% duty
     print(f"fpga clock: {pwm0.freq()}")
+
+PIN_FPGA_BUSY = 3
+BUSY_TIMEOUT_MS = 2000
+
+def wait_config_done(timeout_ms=BUSY_TIMEOUT_MS):
+    """Wait until fpga_busy is low (configuration finished)."""
+    fpga_busy = machine.Pin(PIN_FPGA_BUSY, machine.Pin.IN)
+    t0 = time.ticks_ms()
+    while fpga_busy.value():
+        if time.ticks_diff(time.ticks_ms(), t0) > timeout_ms:
+            raise RuntimeError("fpga_busy stuck high: configuration not done")
+        time.sleep_ms(1)
